@@ -1,6 +1,6 @@
 use std::{env, fs, time::Instant};
 
-use aoc_2025::{day1, day2, day3, day4};
+use aoc_2025::{day1, day2, day3, day4, day5};
 
 fn main() {
     let args = env::args().collect::<Vec<_>>();
@@ -72,11 +72,16 @@ pub fn run_solution(input: &String, day: u8, part: u8) -> String {
             2 => day4::part2::solution(input).to_string(),
             _ => panic!("Part not recognized"),
         },
+        5 => match part {
+            1 => day5::part1::solution(input).to_string(),
+            2 => day5::part2::solution(input).to_string(),
+            _ => panic!("Part not recognized"),
+        },
         _ => panic!("Is it December {} already?", day),
     };
 
     let end = Instant::now();
-    let nanos = (end -start).as_nanos();
+    let nanos = (end - start).as_nanos();
     println!("took {} nanoseconds", nanos);
     result
 }

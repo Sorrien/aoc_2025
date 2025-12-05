@@ -1,5 +1,3 @@
-use std::collections::HashSet;
-
 pub fn solution(input: String) -> u64 {
     let mut map = input
         .lines()
@@ -7,7 +5,7 @@ pub fn solution(input: String) -> u64 {
         .collect::<Vec<_>>();
 
     let mut count = 0;
-    let mut rolls_to_remove = HashSet::new();
+    let mut rolls_to_remove = Vec::new();
 
     loop {
         for y in 0..map.len() {
@@ -38,7 +36,7 @@ pub fn solution(input: String) -> u64 {
 
                                 if empty_spaces_count == 5 {
                                     map[y][x] = '.';
-                                    rolls_to_remove.insert((x as usize, y as usize));
+                                    rolls_to_remove.push((x as usize, y as usize));
                                     count += 1;
                                     break 'outer;
                                 }
