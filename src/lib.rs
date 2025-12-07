@@ -3,6 +3,7 @@ pub mod day2;
 pub mod day3;
 pub mod day4;
 pub mod day5;
+pub mod day6;
 
 #[cfg(test)]
 mod tests {
@@ -13,6 +14,7 @@ mod tests {
     use crate::day3;
     use crate::day4;
     use crate::day5;
+    use crate::day6;
 
     #[test]
     fn day1_part1_ex() {
@@ -280,5 +282,40 @@ mod tests {
 
         let result = day5::part2::solution(input_string);
         assert_eq!(result, 342433357244012);
+    }
+
+    #[test]
+    fn day6_part1_ex() {
+        let input_string =
+            fs::read_to_string("inputs/day6_ex.txt").expect("failed to load input file");
+
+        let result = day6::part1::solution(input_string);
+        assert_eq!(result, 4277556);
+    }
+
+    #[test]
+    fn day6_part1() {
+        let input_string =
+            fs::read_to_string("inputs/day6.txt").expect("failed to load input file");
+
+        let result = day6::part1::solution(input_string);
+        assert_eq!(result, 5733696195703);
+    }
+
+    #[test]
+    fn day6_part2_ex() {
+        let input_string =
+            fs::read_to_string("inputs/day6_ex.txt").expect("failed to load input file");
+
+        let result = day6::part2::solution(input_string);
+        assert_eq!(result, 3263827);
+    }
+    #[test]
+    fn day6_part2() {
+        let input_string =
+            fs::read_to_string("inputs/day6.txt").expect("failed to load input file");
+
+        let result = day6::part2::solution(input_string);
+        assert_eq!(result, 10951882745757);
     }
 }
