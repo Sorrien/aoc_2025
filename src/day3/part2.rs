@@ -13,6 +13,7 @@ pub fn solution(input: String) -> u128 {
                 .map(|i| line.get(i..i + 1).unwrap().parse::<u8>().unwrap())
                 .collect::<Vec<_>>();
 
+            let mut result = 0;
             let mut i = 0;
             'outer: while can_skip > 0 && i < integers.len() - 1 {
                 let mut j = i + 1;
@@ -32,19 +33,27 @@ pub fn solution(input: String) -> u128 {
 
                 i += 1;
             }
-            let mut str = String::new();
+            /*             let mut str = String::new();
 
             for i in 0..integers.len() {
-                if !skipped.contains(&i) {
+                if !skipped.contains(&i) && str.len() < can_keep {
                     str.push_str(&integers[i].to_string());
+                }
+            } */
+
+            let mut result = 0;
+            let mut count = 0;
+            for i in 0..integers.len() {
+                if !skipped.contains(&i) && count < can_keep {
+                    count += 1;
+                    result += 10u128.pow((can_keep - count) as u32) * integers[i] as u128;
                 }
             }
 
-            let str = &str[0..can_keep];
+            //assert_eq!(str.len(), can_keep);
 
-            assert_eq!(str.len(), can_keep);
-
-            str.parse::<u128>().unwrap()
+            //str.parse::<u128>().unwrap()
+            result
         })
         .sum()
 }
